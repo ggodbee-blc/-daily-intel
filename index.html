@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  :root {
+    --exec-black: #0a0a0a;
+    --steel-grey: #3a3f47;
+    --steel-grey-light: #6b7280;
+    --command-gold: #c9a227;
+    --command-gold-bright: #e8c355;
+    --panel-bg: #141619;
+    --panel-border: #2a2e34;
+    --up-green: #4a9d6e;
+    --down-red: #c0554a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--exec-black);
+    color: #e8e8e6;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 0 40px 0; }
+
+  .masthead {
+    background: linear-gradient(180deg, #111214 0%, var(--exec-black) 100%);
+    border-bottom: 3px solid var(--command-gold);
+    padding: 28px 32px 20px 32px;
+    position: relative;
+  }
+  .masthead::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: repeating-linear-gradient(90deg, var(--command-gold) 0px, var(--command-gold) 14px, transparent 14px, transparent 20px);
+    opacity: 0.6;
+  }
+  .brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .brand-name {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-size: 13px;
+    color: var(--command-gold);
+    text-transform: uppercase;
+  }
+  .brand-sub {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--steel-grey-light);
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+  .classification {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8a8f97;
+    text-align: right;
+    text-transform: uppercase;
+  }
+  .classification .tag {
+    color: var(--command-gold-bright);
+    font-weight: bold;
+  }
+  .title-block { margin-top: 22px; }
+  h1 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin: 0;
+    color: #f5f5f3;
+    letter-spacing: 0.5px;
+  }
+  .date-line {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: var(--steel-grey-light);
+    letter-spacing: 1px;
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+  .date-line span { color: var(--command-gold); }
+
+  .section {
+    padding: 24px 32px 4px 32px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .section-head .bar {
+    width: 5px; height: 18px;
+    background: var(--command-gold);
+  }
+  .section-head h2 {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #f0f0ee;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .metric-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-left: 3px solid var(--steel-grey);
+    padding: 12px 14px;
+  }
+  .metric-card.up { border-left-color: var(--up-green); }
+  .metric-card.down { border-left-color: var(--down-red); }
+  .metric-label {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--steel-grey-light);
+    text-transform: uppercase;
+  }
+  .metric-value {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: #f5f5f3;
+    margin-top: 4px;
+  }
+  .metric-change {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    margin-top: 2px;
+    font-weight: bold;
+  }
+  .metric-change.up { color: var(--up-green); }
+  .metric-change.down { color: var(--down-red); }
+
+  .narrative {
+    font-family: Georgia, serif;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #d5d5d2;
+    margin-top: 14px;
+  }
+  .narrative b { color: #f5f5f3; }
+  .narrative .gold { color: var(--command-gold-bright); font-weight: bold; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--panel-border);
+    margin: 22px 32px 0 32px;
+  }
+
+  .risk-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .risk-item:last-child { border-bottom: none; }
+  .risk-flag {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    height: fit-content;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .risk-flag.high { background: rgba(192,85,74,0.15); color: #d97a6f; border: 1px solid rgba(192,85,74,0.4); }
+  .risk-flag.med { background: rgba(201,162,39,0.15); color: var(--command-gold-bright); border: 1px solid rgba(201,162,39,0.4); }
+  .risk-flag.watch { background: rgba(107,114,128,0.15); color: var(--steel-grey-light); border: 1px solid rgba(107,114,128,0.4); }
+  .risk-text { font-family: Georgia, serif; font-size: 13.5px; line-height: 1.55; color: #d5d5d2; }
+  .risk-text b { color: #f0f0ee; }
+
+  .ops-box {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-top: 3px solid var(--command-gold);
+    padding: 20px 22px;
+    margin-top: 8px;
+  }
+  .ops-box .kicker {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--command-gold);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .ops-box ul { margin: 0; padding-left: 18px; }
+  .ops-box li {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d5d5d2;
+    margin-bottom: 8px;
+  }
+  .ops-box li b { color: #f5f5f3; }
+
+  .footer {
+    padding: 22px 32px 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--steel-grey-light);
+    text-transform: uppercase;
+  }
+  .footer-brand b { color: var(--command-gold); }
+  .footer-note {
+    font-family: Arial, sans-serif;
+    font-size: 9.5px;
+    color: #5a5f66;
+    font-style: italic;
+    text-align: right;
+    max-width: 380px;
+  }
+
+  @media (max-width: 640px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(1, 1fr); }
+    .section, .masthead { padding-left: 18px; padding-right: 18px; }
+    .footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="brand-row">
+      <div>
+        <div class="brand-name">Black Lion Consulting</div>
+        <div class="brand-sub">Fractional CPO &middot; COO &middot; CSCO Advisory</div>
+      </div>
+      <div class="classification">
+        <div><span class="tag">Daily Intel Brief</span></div>
+        <div style="margin-top:3px;">For Internal / Client Use</div>
+      </div>
+    </div>
+    <div class="title-block">
+      <h1>Global Economic Snapshot</h1>
+      <div class="date-line">Tuesday <span>&middot;</span> 07 July 2026 <span>&middot;</span> Prepared for G. Godbee, Managing Principal</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><div class="bar"></div><h2>Equity Markets — Close, 6 Jul / Live, 7 Jul</h2></div>
+    <div class="grid-4">
+      <div class="metric-card down">
+        <div class="metric-label">Dow Jones</div>
+        <div class="metric-value">52,925.15</div>
+        <div class="metric-change down">&#9660; 0.25%</div>
+      </div>
+      <div class="metric-card down">
+        <div class="metric-label">S&amp;P 500</div>
+        <div class="metric-value">7,503.85</div>
+        <div class="metric-change down">&#9660; 0.45%</div>
+      </div>
+      <div class="metric-card down">
+        <div class="metric-label">Nasdaq Composite</div>
+        <div class="metric-value">25,818.69</div>
+        <div class="metric-change down">&#9660; 1.16%</div>
+      </div>
+      <div class="metric-card up">
+        <div class="metric-label">VIX (Volatility)</div>
+        <div class="metric-value">16.09</div>
+        <div class="metric-change up">&#9650; 3.34%</div>
+      </div>
+    </div>
+    <div class="narrative">
+      Dow closed above <b>53,000</b> for the first time Monday before easing back Tuesday. Semiconductor names led the pullback as Samsung's blockbuster earnings paradoxically triggered a global chip-stock selloff, dragging South Korea's KOSPI down and rippling into U.S. tech. <span class="gold">Read for portfolio companies:</span> equity volatility remains contained (VIX still sub-17) — this is sector rotation, not systemic stress.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-head"><div class="bar"></div><h2>Commodities &amp; Energy</h2></div>
+    <div class="grid-3">
+      <div class="metric-card up">
+        <div class="metric-label">Brent Crude</div>
+        <div class="metric-value">$76.04</div>
+        <div class="metric-change up">&#9650; 5.6% (after-hours)</div>
+      </div>
+      <div class="metric-card up">
+        <div class="metric-label">WTI Crude</div>
+        <div class="metric-value">$72.25</div>
+        <div class="metric-change up">&#9650; 5.4% (after-hours)</div>
+      </div>
+      <div class="metric-card down">
+        <div class="metric-label">Gold (spot)</div>
+        <div class="metric-value">$4,125.40</div>
+        <div class="metric-change down">&#9660; 1.01%</div>
+      </div>
+    </div>
+    <div class="narrative">
+      Oil spiked after Iran struck a Qatari LNG carrier and a second tanker near the Strait of Hormuz, and after Washington revoked the waiver permitting Iranian oil sales. <b>Treasury's stance:</b> the interim U.S.-Iran MOU is "entirely performance-based" — meaning further violations could trigger snap re-escalation. The Strait carries roughly <b>20% of global oil traffic</b>; flows had only recently normalized after the spring closure.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-head"><div class="bar"></div><h2>Monetary Policy &amp; Trade</h2></div>
+    <div class="narrative" style="margin-top:0;">
+      <b>Fed funds rate:</b> held at <b>3.50%–3.75%</b> at the June 17 meeting — Chair Kevin Warsh's first — with forward guidance language dropped entirely. Core PCE inflation running <b>3.3%</b>, well above target, largely on tariff pass-through and elevated energy costs. Next FOMC meeting: <b>July 28–29</b> (no fresh economic projections). Market pricing has shifted from expected cuts toward a <span class="gold">"higher-for-longer," possible-hike</span> posture for the balance of 2026.<br><br>
+      <b>Trade:</b> U.S. goods and services trade deficit widened sharply to <b>$77.6B</b> in May (from $54.6B in April) as exports fell 3.2% and imports rose 3.3% — a signal worth watching for portfolio companies with import-heavy BOMs ahead of Q4 planning cycles.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-head"><div class="bar"></div><h2>Geopolitical &amp; Supply Chain Risk Watch</h2></div>
+    <div class="risk-item">
+      <div class="risk-flag high">High</div>
+      <div class="risk-text"><b>Strait of Hormuz — active fragility.</b> Three vessels struck by projectiles/drones in under 24 hours. U.S.-Iran ceasefire holding on paper but under real strain; Treasury revoking Iran's oil-export waiver adds fresh escalation risk ahead of November midterms.</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-flag med">Medium</div>
+      <div class="risk-text"><b>Freight &amp; input costs.</b> Analysts flag lingering disruption to naphtha, fertilizer, and LNG supply chains from the broader Iran conflict — relevant for CPG and manufacturing clients on landed-cost and lead-time assumptions.</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-flag watch">Watch</div>
+      <div class="risk-text"><b>OPEC cohesion.</b> UAE exited in May; Iraq is reportedly pressing for a higher quota with an implicit exit threat — a structural crack worth monitoring for H2 crude-price volatility.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="ops-box">
+      <div class="kicker">Bottom Line for Operators — $25M–$250M ICP</div>
+      <ul>
+        <li><b>Landed cost exposure:</b> If Brent holds above $75, revisit freight surcharge assumptions and fuel-linked contract clauses now, not at Q3 close.</li>
+        <li><b>Financing conditions:</b> "Higher-for-longer" Fed posture means portfolio companies planning debt-financed capex or add-on acquisitions should lock terms sooner rather than betting on H2 rate relief.</li>
+        <li><b>Working capital discipline:</b> Widening trade deficit + tariff pass-through argues for tightening inventory and supplier-payment terms now, ahead of any further import-cost shocks.</li>
+        <li><b>Scenario plan Hormuz risk</b> the way you would any single-source-of-supply risk — this is a live, unresolved conflict, not settled history.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand"><b>Black Lion Consulting</b> &middot; Austin, TX</div>
+    <div class="footer-note">Sourced from public market data (CNBC, Yahoo Finance, TheStreet, Federal Reserve, Al Jazeera) as of 07 Jul 2026. For situational awareness only — not investment or legal advice.</div>
+  </div>
+
+</div>
+</body>
+</html>
